@@ -8,6 +8,14 @@ const { getDefaultConfig, mergeConfig } = require('@react-native/metro-config')
  */
 const config = {
   resolver: {
+    // Don't crawl Gradle/build outputs — locking them breaks Gradle's atomic
+    // cache moves and wastes watch capacity.
+    blockList: [
+      /.*[\\/]\.gradle_home[\\/].*/,
+      /.*[\\/]android[\\/]\.gradle[\\/].*/,
+      /.*[\\/]android[\\/].*[\\/]build[\\/].*/,
+      /.*[\\/]\.cxx[\\/].*/,
+    ],
     extraNodeModules: {
       // crypto: require.resolve('react-native-quick-crypto'),
       // stream: require.resolve('stream-browserify'),

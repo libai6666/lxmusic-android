@@ -7,7 +7,7 @@ const chalk = require('chalk')
 const pkg_bak = JSON.stringify(pkg, null, 2)
 const version_bak = JSON.stringify(version, null, 2)
 const parseChangelog = require('changelog-parser')
-const changelogPath = jp('../../CHANGELOG.md')
+const changelogPath = jp('../../docs/CHANGELOG.md')
 
 const getPrevVer = () => parseChangelog(changelogPath).then(res => {
   if (!res.versions.length) throw new Error('CHANGELOG 无法解析到版本号')

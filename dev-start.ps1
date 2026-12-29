@@ -8,8 +8,15 @@ Write-Host ""
 
 # 设置环境变量
 Write-Host ">> 设置环境变量..." -ForegroundColor Yellow
-$env:GRADLE_USER_HOME = "$PWD\.gradle_home"
+# 注意：GRADLE_USER_HOME 必须放在工作区目录(D:\code\GithubProject)之外，
+# 该目录被文件监听占用会导致 Gradle 缓存原子移动失败
+$env:GRADLE_USER_HOME = "D:\code\.gradle_user_home_lxmusic"
+$env:JAVA_HOME = "D:\YouyingTools\jdk-17.0.20.1+1"
+$env:ANDROID_HOME = "D:\YouyingTools\android-sdk"
+$env:ANDROID_SDK_ROOT = "D:\YouyingTools\android-sdk"
 Write-Host "   GRADLE_USER_HOME = $env:GRADLE_USER_HOME" -ForegroundColor Green
+Write-Host "   JAVA_HOME = $env:JAVA_HOME" -ForegroundColor Green
+Write-Host "   ANDROID_HOME = $env:ANDROID_HOME" -ForegroundColor Green
 
 # 检查设备连接
 Write-Host ""
