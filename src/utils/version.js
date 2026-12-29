@@ -43,8 +43,8 @@ const manifestCandidates = () => {
   return [
     ...urlCandidates(MANIFEST_RAW_URL).map(u => u + bust),
     // jsDelivr 国内可达，但对分支有缓存，作为最后兜底
-    `https://fastly.jsdelivr.net/gh/${UPDATE_REPO}@main/latest-android.json`,
-    `https://cdn.jsdelivr.net/gh/${UPDATE_REPO}@main/latest-android.json`,
+    `https://fastly.jsdelivr.net/gh/${UPDATE_REPO}@main/latest-android.json${bust}`,
+    `https://cdn.jsdelivr.net/gh/${UPDATE_REPO}@main/latest-android.json${bust}`,
   ]
 }
 
