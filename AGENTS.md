@@ -95,3 +95,13 @@ certutil -hashfile app.apk SHA256 # windows
 **必要妥协**（音乐 CDN 边缘节点与自定义源存在大量不可枚举的 HTTP 域），详细原因与
 缓解措施见该文件头部注释。下载链路已通过文件魔数校验 + 最小体积校验 + APK 哈希
 校验兜底内容完整性。
+
+## 打包与发版
+
+**不要凭记忆执行发版**——完整流程（调试包构建、tag 控制发版、CI 管线、应用内更新链路、
+常见坑）已沉淀为项目技能：`.devin/skills/lxmusic-release/SKILL.md`。
+涉及构建/发版/bump 版本/更新弹窗排查时先读它。要点速记：
+
+- 版本号唯一来源是 `package.json`（version + versionCode），versionCode 必须递增
+- 正式发版 = bump → push main → `git tag vX.Y.Z && git push origin vX.Y.Z`
+- 只有推 `v*` tag 才触发 CI 打包；平时 push main 不构建
