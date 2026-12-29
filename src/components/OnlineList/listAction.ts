@@ -58,7 +58,7 @@ let hasStoragePermissionCache: boolean | null = null
 export const handleDownload = async(musicInfo: LX.Music.MusicInfoOnline, selectedList?: LX.Music.MusicInfoOnline[]) => {
   // 先检查存储权限再入队，避免无权限时任务立即失败
   if (hasStoragePermissionCache == null) {
-    let granted = true
+    let granted: boolean | null = true
     try {
       const { requestStoragePermission } = await import('@/utils/tools')
       granted = await requestStoragePermission()

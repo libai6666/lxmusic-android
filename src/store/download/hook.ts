@@ -69,27 +69,26 @@ export const useRunningDownloadsCount = () => {
 /**
  * 使用下载统计信息
  */
+const computeDownloadStats = (list: LX.Download.ListItem[]) => ({
+  total: list.length,
+  running: list.filter(item => item.status === 'run').length,
+  waiting: list.filter(item => item.status === 'waiting').length,
+  paused: list.filter(item => item.status === 'pause').length,
+  completed: list.filter(item => item.status === 'completed').length,
+  error: list.filter(item => item.status === 'error').length,
+})
+
 export const useDownloadStats = () => {
-  const [stats, setStats] = useState({
-    total: 0,
-    running: 0,
-    waiting: 0,
-    paused: 0,
-    completed: 0,
-    error: 0,
-  })
+  // 初始值必须基于当前列表计算：进入页面时若没有新的列表变更事件，
+  // 全零初始值会导致顶部统计与列表行状态不一致
+  const [stats, setStats] = useState(() => computeDownloadStats(downloadState.list))
 
   useEffect(() => {
+    // 挂载时校正一次（兜底事件错过期间的变化）
+    setStats(computeDownloadStats(downloadState.list))
+
     const handler = (newList: LX.Download.ListItem[]) => {
-      const newStats = {
-        total: newList.length,
-        running: newList.filter(item => item.status === 'run').length,
-        waiting: newList.filter(item => item.status === 'waiting').length,
-        paused: newList.filter(item => item.status === 'pause').length,
-        completed: newList.filter(item => item.status === 'completed').length,
-        error: newList.filter(item => item.status === 'error').length,
-      }
-      setStats(newStats)
+      setStats(computeDownloadStats(newList))
     }
 
     global.state_event.on('downloadListChanged', handler)
