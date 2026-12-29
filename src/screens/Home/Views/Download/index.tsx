@@ -2,13 +2,13 @@ import { useRef } from 'react'
 import { View, StyleSheet, TouchableOpacity } from 'react-native'
 import { useTheme } from '@/store/theme/hook'
 import { useI18n } from '@/lang'
-import { useDownloadStats } from '@/store/download'
+import { useDownloadStats, downloadAction } from '@/store/download'
 import Text from '@/components/common/Text'
 import { Icon } from '@/components/common/Icon'
 import List from './List'
 import ListMenu, { type ListMenuType, type SelectInfo } from './ListMenu'
 import { startTask, pauseTask, resumeTask, retryTask, cancelTask, pauseAllTasks, startAllTasks } from '@/core/download'
-import { downloadAction } from '@/store/download'
+
 import { confirmDialog, toast } from '@/utils/tools'
 import { unlink, existsFile } from '@/utils/fs'
 
@@ -95,7 +95,7 @@ export default () => {
       // 删除本地文件
       let deletedCount = 0
       let failedCount = 0
-      
+
       for (const item of items) {
         // 只删除已完成或失败的任务的文件
         if (item.status === 'completed' || item.status === 'error') {
@@ -112,10 +112,10 @@ export default () => {
           }
         }
       }
-      
+
       // 移除任务
       downloadAction.removeTasks(items.map(item => item.id))
-      
+
       // 显示结果
       if (failedCount > 0) {
         toast(t('download_clean_result_partial', { deleted: deletedCount, failed: failedCount }))

@@ -4,7 +4,7 @@
  */
 
 import { memo, useRef } from 'react'
-import { TouchableOpacity, View } from 'react-native'
+import { TouchableOpacity } from 'react-native'
 import { useTheme } from '@/store/theme/hook'
 import { Icon } from '@/components/common/Icon'
 import { useI18n } from '@/lang'
@@ -44,7 +44,7 @@ export default memo(({ content, iconSize = 16 }: HelpTipProps) => {
       <ConfirmAlert
         ref={alertRef}
         text={content}
-        confirmText={`${t('dialog_button_confirm') || '已了解'} 👌`}
+        confirmText={t('understand')}
         showConfirm={true}
         onConfirm={() => {
           alertRef.current?.setVisible(false)

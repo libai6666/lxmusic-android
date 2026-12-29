@@ -4,9 +4,50 @@
  */
 
 import { downloadAction } from '@/store/download'
-import { startDownloadTask, pauseDownloadTask, getRunningTaskCount, isTaskRunning } from './taskManager'
+import { startDownloadTask, pauseDownloadTask, cancelDownloadTask, getRunningTaskCount, isTaskRunning, generateFileName, getFileExt } from './taskManager'
 import { log } from '@/utils/log'
 import downloadState from '@/store/download/state'
+
+/**
+ * 检查是否已存在同歌曲同音质的任务（防止重复添加）
+ */
+const findDuplicateTask = (taskList: LX.Download.ListItem[], musicInfo: LX.Music.MusicInfoOnline, quality: LX.Quality): LX.Download.ListItem | undefined => {
+  return taskList.find(task =>
+    task.metadata.musicInfo.id === musicInfo.id &&
+    task.metadata.musicInfo.source === musicInfo.source &&
+    task.metadata.quality === quality,
+  )
+}
+
+
+/**
+ * 收集任务列表中已使用的文件路径
+ */
+const collectUsedPaths = (taskList: LX.Download.ListItem[]): Set<string> => {
+  return new Set(taskList.map(task => task.metadata.filePath))
+}
+
+/**
+ * 解决文件路径冲突：与列表中其他任务冲突时，依次尝试添加音质标记、计数后缀
+ */
+const resolveFilePathConflict = (usedPaths: Set<string>, savePath: string, baseName: string, ext: string, quality: LX.Quality): { fileName: string, filePath: string } => {
+  const isConflict = (path: string) => usedPaths.has(path)
+
+  let fileName = `${baseName}.${ext}`
+  let filePath = `${savePath}/${fileName}`
+  if (!isConflict(filePath)) return { fileName, filePath }
+
+  fileName = `${baseName} [${quality}].${ext}`
+  filePath = `${savePath}/${fileName}`
+  if (!isConflict(filePath)) return { fileName, filePath }
+
+  for (let counter = 2; counter < 100; counter++) {
+    fileName = `${baseName} [${quality}] (${counter}).${ext}`
+    filePath = `${savePath}/${fileName}`
+    if (!isConflict(filePath)) return { fileName, filePath }
+  }
+  return { fileName, filePath }
+}
 
 /**
  * 处理下载队列
@@ -45,31 +86,43 @@ export const processDownloadQueue = async(): Promise<void> => {
 /**
  * 添加下载任务到队列
  */
-export const addToDownloadQueue = (musicInfo: LX.Music.MusicInfoOnline, quality?: LX.Quality): void => {
+export const addToDownloadQueue = (musicInfo: LX.Music.MusicInfoOnline, quality?: LX.Quality): boolean => {
   const config = downloadState.config
-  
+
   // 检查保存路径是否已设置
   if (!config.savePath) {
     log.error('下载路径未设置，无法添加下载任务')
     throw new Error('下载路径未设置')
   }
-  
-  log.info(`[addToDownloadQueue] 使用下载路径: ${config.savePath}`)
-  
+
   // 使用配置的音质或默认音质
-  const downloadQuality = quality || config.downloadQuality
-  
+  const downloadQuality = quality ?? config.downloadQuality
+
+  // 同歌曲同音质已在列表中：失败任务自动重试，其余跳过
+  const existingTasks = downloadAction.getTaskList()
+  const duplicateTask = findDuplicateTask(existingTasks, musicInfo, downloadQuality)
+  if (duplicateTask) {
+    if (duplicateTask.status === 'error') {
+      log.info(`[addToDownloadQueue] 存在失败任务，自动重试: ${musicInfo.name} [${downloadQuality}]`)
+      setImmediate(() => {
+        void retryTask(duplicateTask.id)
+      })
+      return true
+    }
+    log.info(`[addToDownloadQueue] 重复任务，跳过: ${musicInfo.name} [${downloadQuality}]`)
+    return false
+  }
+
   // 生成任务ID
-  const taskId = `${musicInfo.id}_${downloadQuality}_${Date.now()}`
-  
-  // 生成文件名和路径
-  const { generateFileName, getFileExt } = require('./taskManager')
+  const taskId = `${musicInfo.source}_${musicInfo.id}_${downloadQuality}_${Date.now()}`
+
+  // 生成文件名和路径（处理与其他任务的路径冲突）
   const ext = getFileExt(downloadQuality)
-  const fileName = generateFileName(musicInfo, ext)
-  const filePath = `${config.savePath}/${fileName}`
-  
+  const baseName = generateFileName(musicInfo, ext).replace(/\.[^/.]+$/, '')
+  const { fileName, filePath } = resolveFilePathConflict(collectUsedPaths(existingTasks), config.savePath, baseName, ext, downloadQuality)
+
   log.info(`[addToDownloadQueue] 生成文件路径: ${filePath}`)
-  
+
   // 创建下载任务
   const task: LX.Download.ListItem = {
     id: taskId,
@@ -90,41 +143,59 @@ export const addToDownloadQueue = (musicInfo: LX.Music.MusicInfoOnline, quality?
       filePath,
     },
   }
-  
+
   // 添加到下载列表（同步操作，立即返回）
   downloadAction.addTask(task)
-  
+
   // 延迟处理队列（不阻塞UI）
   setImmediate(() => {
     void processDownloadQueue()
   })
+  return true
 }
 
 /**
  * 批量添加下载任务（优化：批量创建任务，一次性添加）
  */
-export const batchAddToDownloadQueue = (musicList: LX.Music.MusicInfoOnline[], quality?: LX.Quality): void => {
+export const batchAddToDownloadQueue = (musicList: LX.Music.MusicInfoOnline[], quality?: LX.Quality): number => {
   const config = downloadState.config
-  
+
   if (!config.savePath) {
     log.error('下载路径未设置，无法添加下载任务')
-    return
+    return 0
   }
-  
-  // 预先导入模块，避免循环中重复 require
-  const { generateFileName, getFileExt } = require('./taskManager')
-  const downloadQuality = quality || config.downloadQuality
+
+  const downloadQuality = quality ?? config.downloadQuality
   const ext = getFileExt(downloadQuality)
   const now = Date.now()
-  
-  // 批量创建任务
+
+  const existingTasks = downloadAction.getTaskList()
+  const usedPaths = collectUsedPaths(existingTasks)
+  const batchKeys = new Set<string>()
+  const retriedTaskIds: string[] = []
+
+  // 批量创建任务（跳过列表内及本批次内的重复任务）
   const tasks: LX.Download.ListItem[] = []
   for (let i = 0; i < musicList.length; i++) {
     const musicInfo = musicList[i]
-    const taskId = `${musicInfo.id}_${downloadQuality}_${now}_${i}`
-    const fileName = generateFileName(musicInfo, ext)
-    const filePath = `${config.savePath}/${fileName}`
-    
+    const musicKey = `${musicInfo.source}_${musicInfo.id}_${downloadQuality}`
+    const dupTask = findDuplicateTask(existingTasks, musicInfo, downloadQuality)
+    if (batchKeys.has(musicKey) || dupTask) {
+      if (!batchKeys.has(musicKey) && dupTask?.status === 'error') {
+        log.info(`[batchAddToDownloadQueue] 存在失败任务，自动重试: ${musicInfo.name}`)
+        retriedTaskIds.push(dupTask.id)
+      } else {
+        log.info(`[batchAddToDownloadQueue] 重复任务，跳过: ${musicInfo.name}`)
+      }
+      continue
+    }
+    batchKeys.add(musicKey)
+
+    const taskId = `${musicInfo.source}_${musicInfo.id}_${downloadQuality}_${now}_${i}`
+    const baseName = generateFileName(musicInfo, ext).replace(/\.[^/.]+$/, '')
+    const { fileName, filePath } = resolveFilePathConflict(usedPaths, config.savePath, baseName, ext, downloadQuality)
+    usedPaths.add(filePath)
+
     tasks.push({
       id: taskId,
       isComplate: false,
@@ -145,16 +216,20 @@ export const batchAddToDownloadQueue = (musicList: LX.Music.MusicInfoOnline[], q
       },
     })
   }
-  
+
   // 一次性批量添加（只触发一次事件）
   if (tasks.length > 0) {
     downloadAction.addTasks(tasks)
   }
-  
-  // 统一延迟处理队列
+
+  // 统一延迟处理队列与失败任务重试
   setImmediate(() => {
+    for (const id of retriedTaskIds) {
+      void retryTask(id)
+    }
     void processDownloadQueue()
   })
+  return tasks.length + retriedTaskIds.length
 }
 
 /**
@@ -197,7 +272,7 @@ export const startTask = async(taskId: string): Promise<void> => {
  */
 export const pauseTask = (taskId: string): void => {
   pauseDownloadTask(taskId)
-  
+
   // 暂停后，尝试启动其他等待的任务
   void processDownloadQueue()
 }
@@ -219,7 +294,7 @@ export const resumeTask = async(taskId: string): Promise<void> => {
 
   // 更新状态为等待
   downloadAction.updateTaskStatus(taskId, 'waiting', '等待下载')
-  
+
   // 处理队列
   void processDownloadQueue()
 }
@@ -228,9 +303,8 @@ export const resumeTask = async(taskId: string): Promise<void> => {
  * 取消指定任务
  */
 export const cancelTask = (taskId: string): void => {
-  const { cancelDownloadTask } = require('./taskManager')
   cancelDownloadTask(taskId)
-  
+
   // 取消后，尝试启动其他等待的任务
   void processDownloadQueue()
 }
@@ -259,7 +333,7 @@ export const retryTask = async(taskId: string): Promise<void> => {
       url: null, // 清空URL，重新获取
     },
   })
-  
+
   // 处理队列
   void processDownloadQueue()
 }
@@ -270,7 +344,7 @@ export const retryTask = async(taskId: string): Promise<void> => {
 export const pauseAllTasks = (): void => {
   const taskList = downloadAction.getTaskList()
   const runningTasks = taskList.filter(task => task.status === 'run')
-  
+
   for (const task of runningTasks) {
     pauseDownloadTask(task.id)
   }

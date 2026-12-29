@@ -16,7 +16,6 @@ import { bootLog } from '@/utils/bootLog'
 import { cheatTip } from '@/utils/tools'
 import { initDownloadData } from '@/core/download'
 import { downloadAction } from '@/store/download'
-import { externalStorageDirectoryPath } from '@/utils/fs'
 import { initLocalMusic } from './local'
 
 let isFirstPush = true
@@ -66,14 +65,14 @@ export default async() => {
 
   // 初始化下载模块
   await initDownloadData()
-  
+
   // 如果下载路径为空，使用默认路径
   if (!setting['download.savePath']) {
     const DEFAULT_SETTING = await import('@/config/defaultSetting')
     setting['download.savePath'] = DEFAULT_SETTING.default['download.savePath']
     bootLog(`Download path is empty, using default: ${setting['download.savePath']}`)
   }
-  
+
   // 同步下载配置到store
   downloadAction.updateConfig({
     savePath: setting['download.savePath'],

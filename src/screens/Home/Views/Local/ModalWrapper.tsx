@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { View, TouchableWithoutFeedback, StyleSheet } from 'react-native'
-import { Modal as RNModal } from 'react-native'
+import { View, TouchableWithoutFeedback, StyleSheet, Modal as RNModal } from 'react-native'
+
 import { useStatusbarHeight } from '@/store/common/hook'
 
 interface Props {
@@ -22,7 +22,7 @@ export default ({ visible, onClose, children }: Props) => {
     >
       <TouchableWithoutFeedback onPress={onClose}>
         <View style={[styles.overlay, { paddingTop: statusBarHeight }]}>
-          <TouchableWithoutFeedback onPress={e => e.stopPropagation()}>
+          <TouchableWithoutFeedback onPress={e => { e.stopPropagation() }}>
             <View style={styles.contentWrapper}>
               {children}
             </View>

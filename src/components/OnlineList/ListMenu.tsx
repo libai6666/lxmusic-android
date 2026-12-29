@@ -52,10 +52,10 @@ export default forwardRef<ListMenuType, ListMenuProps>((props: ListMenuProps, re
   const menus = useMemo(() => {
     const selectInfo = selectInfoRef.current
     const selectedCount = selectInfo?.selectedList?.length || 0
-    const downloadLabel = selectedCount > 0 
+    const downloadLabel = selectedCount > 0
       ? `${t('download_batch')}(${selectedCount}${t('unit_song')})`
       : t('download')
-    
+
     return [
       { action: 'play', label: t('play') },
       { action: 'playLater', label: t('play_later') },

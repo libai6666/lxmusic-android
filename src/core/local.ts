@@ -29,9 +29,10 @@ const createLocalMusicInfo = async(filePath: string, metadata: MusicMetadata | n
     name = metadata.name || nameWithoutExt
     singer = metadata.singer || ''
     albumName = metadata.albumName || ''
-    if (metadata.interval) {
-      const minutes = Math.floor(metadata.interval / 60)
-      const seconds = Math.floor(metadata.interval % 60)
+    const intervalSec = (metadata as { interval?: number }).interval
+    if (intervalSec) {
+      const minutes = Math.floor(intervalSec / 60)
+      const seconds = Math.floor(intervalSec % 60)
       interval = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
     }
   } else {
@@ -63,7 +64,7 @@ const createLocalMusicInfo = async(filePath: string, metadata: MusicMetadata | n
 }
 
 // Collect all audio files recursively
-const collectAudioFiles = async(folderPath: string, allFiles: Array<{ path: string; name: string }>, depth: number = 0): Promise<void> => {
+const collectAudioFiles = async(folderPath: string, allFiles: Array<{ path: string, name: string }>, depth: number = 0): Promise<void> => {
   try {
     const items = await readDir(folderPath)
     for (const item of items) {
@@ -90,7 +91,7 @@ export const scanFolderFiles = async(folderPath: string, recursive: boolean = fa
   const results: LocalMusicInfo[] = []
 
   try {
-    let filesToProcess: Array<{ path: string; name: string }> = []
+    let filesToProcess: Array<{ path: string, name: string }> = []
 
     if (recursive) {
       // Recursive scan for all storage
@@ -140,7 +141,7 @@ export const scanFolderFiles = async(folderPath: string, recursive: boolean = fa
 export const selectAndImportFolder = async(): Promise<void> => {
   try {
     const result = await selectManagedFolder(true)
-    if (!result || !result.path) return
+    if (!result?.path) return
 
     const folderPath = result.path
     const folderName = folderPath.split(/[/\\]/).pop() || folderPath

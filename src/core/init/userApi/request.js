@@ -32,14 +32,13 @@ const handleRequestData = async({
       options.body = formBody.join('&')
       delete options.form
     } else if (options.formData) {
-      headers['Content-Type'] = 'multipart/form-data'
-      const formBody = []
-      for (let [key, value] of Object.entries(options.form)) {
-        let encodedKey = encodeURIComponent(key)
-        let encodedValue = encodeURIComponent(value)
-        formBody.push(`${encodedKey}=${encodedValue}`)
+      // 使用 RN 原生 FormData，由 fetch 自动生成 multipart boundary，
+      // 手动设置 Content-Type 会导致 boundary 缺失、服务器无法解析
+      const formData = new FormData()
+      for (let [key, value] of Object.entries(options.formData)) {
+        formData.append(key, value)
       }
-      options.body = options.formData
+      options.body = formData
       delete options.formData
     } else {
       headers['Content-Type'] = 'application/json'

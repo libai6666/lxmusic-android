@@ -80,7 +80,7 @@ const List = forwardRef<ListType, ListProps>(({
     setList(list, isAppend, showSource) {
       setList(list)
       setShowSource(showSource)
-      
+
       // 如果不是追加模式，清空选中列表
       if (!isAppend && selectedListRef.current.length) {
         setSelectedList(selectedListRef.current = [])

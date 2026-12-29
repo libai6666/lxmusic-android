@@ -16,6 +16,7 @@ import { getSelectedManagedFolder, saveFontSize, saveViewPrevState, setSelectedM
 import { showPactModal as handleShowPactModal } from '@/navigation'
 import { hideDesktopLyricView } from '@/utils/nativeModules/lyricDesktop'
 import { getPersistedUriList, selectManagedFolder } from '@/utils/fs'
+import { downloadAction } from '@/store/download'
 
 
 const throttleSaveSetting = throttle(() => {
@@ -38,6 +39,16 @@ export const initSetting = async() => {
 export const updateSetting = (setting: Partial<LX.AppSetting>) => {
   settingActions.updateSetting(setting)
   throttleSaveSetting()
+
+  // 同步下载相关配置到下载模块，使设置修改立即生效（无需重启）
+  const downloadConfig: Partial<LX.Download.DownloadConfig> = {}
+  if (setting['download.savePath'] != null) downloadConfig.savePath = setting['download.savePath']
+  if (setting['download.downloadQuality'] != null) downloadConfig.downloadQuality = setting['download.downloadQuality']
+  if (setting['download.maxDownloadNum'] != null) downloadConfig.maxDownloadNum = setting['download.maxDownloadNum']
+  if (setting['download.fileName'] != null) downloadConfig.fileName = setting['download.fileName']
+  if (Object.keys(downloadConfig).length > 0) {
+    downloadAction.updateConfig(downloadConfig)
+  }
 }
 
 export const setLanguage = (locale: Parameters<typeof applyLanguage>[0]) => {

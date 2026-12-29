@@ -55,3 +55,43 @@ npx react-native run-android --active-arch-only    # 构建并安装 x86_64 debu
 - `android/app/build.gradle`：`keystore.properties` 不存在时跳过 release 签名配置加载
 - `metro.config.js`：加 `blockList`
 - `dev-start.ps1`：环境变量改成本机实际路径
+
+## 验证命令
+
+- `npx tsc --noEmit`：类型检查（2026-12 基线约 14 个历史遗留错误，集中在 store/player/local 模块，与下载无关）
+- `npx eslint <file>`：单文件 lint；全量 lint 历史遗留约 121 errors，改动文件应保持 0 error
+- `npm run build-test`：Metro bundle 构建验证（无需模拟器，可验证模块解析/循环引用/语法错误）
+- `npx react-native run-android --active-arch-only`：真机/模拟器完整验证
+
+## APK 自更新 SHA-256 校验接入说明
+
+下载链路已强制校验更新包完整性（`src/core/init/version.js`）：当版本清单中存在
+`sha256` 字段时，下载完成的 APK 会先做 SHA-256 比对，不匹配直接拒绝安装并删除文件。
+
+**发版 CI 需要在版本清单接口（`latest-android.json`）中为每个 APK 写入 sha256**，格式：
+
+```json
+{
+  "version": "x.y.z",
+  "url": "https://.../lx-music-mobile-vx.y.z-arm64.apk",
+  "sha256": "<该 APK 文件的 sha256 十六进制小写>",
+  ...
+}
+```
+
+生成方式（CI 中）：
+
+```bash
+sha256sum lx-music-mobile-*.apk   # linux
+certutil -hashfile app.apk SHA256 # windows
+```
+
+若清单未提供 sha256，则仅兜底校验文件大小（安全性弱，仅防截断，不防篡改），
+建议所有正式发版都写入该字段。
+
+## 网络明文（cleartext）配置说明
+
+`android/app/src/main/res/xml/network_security_config.xml` 保持全局放行 HTTP 是
+**必要妥协**（音乐 CDN 边缘节点与自定义源存在大量不可枚举的 HTTP 域），详细原因与
+缓解措施见该文件头部注释。下载链路已通过文件魔数校验 + 最小体积校验 + APK 哈希
+校验兜底内容完整性。

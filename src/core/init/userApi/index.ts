@@ -38,6 +38,15 @@ export default async(setting: LX.AppSetting) => {
     })
     scriptRequestMap.set(requestKey, req)
   }
+  const cancelUserApiRequest = (requestKey: string) => {
+    const target = userApiRequestMap.get(requestKey)
+    if (!target) return
+    userApiRequestMap.delete(requestKey)
+    BackgroundTimer.clearTimeout(target.timeout)
+    // 立即拒绝外层 promise，调用方停止等待；迟到的响应因 target 已删除而被忽略
+    target.reject(new Error('cancelled'))
+  }
+
   const sendUserApiRequest = async(data: LX.UserApi.UserApiRequestParams) => {
     const handleApiUpdate = () => {
       const target = userApiRequestMap.get(data.requestKey)
@@ -90,7 +99,7 @@ export default async(setting: LX.AppSetting) => {
                   const requestKey = `request__${Math.random().toString().substring(2)}`
                   return {
                     canceleFn() {
-                      // userApiRequestCancel(requestKey)
+                      cancelUserApiRequest(requestKey)
                     },
                     promise: sendUserApiRequest({
                       requestKey,
@@ -118,7 +127,7 @@ export default async(setting: LX.AppSetting) => {
                   const requestKey = `request__${Math.random().toString().substring(2)}`
                   return {
                     canceleFn() {
-                      // userApiRequestCancel(requestKey)
+                      cancelUserApiRequest(requestKey)
                     },
                     promise: sendUserApiRequest({
                       requestKey,
@@ -146,7 +155,7 @@ export default async(setting: LX.AppSetting) => {
                   const requestKey = `request__${Math.random().toString().substring(2)}`
                   return {
                     canceleFn() {
-                      // userApiRequestCancel(requestKey)
+                      cancelUserApiRequest(requestKey)
                     },
                     promise: sendUserApiRequest({
                       requestKey,

@@ -22,7 +22,7 @@ export default memo(({ item, index, isMultiSelectMode, isSelected, isPlaying, on
   const theme = useTheme()
   const viewRef = useRef<View>(null)
 
-  const getPosition = useCallback((): Promise<{ x: number, y: number, w: number, h: number }> => {
+  const getPosition = useCallback(async(): Promise<{ x: number, y: number, w: number, h: number }> => {
     return new Promise((resolve) => {
       viewRef.current?.measure((x, y, width, height, pageX, pageY) => {
         resolve({ x: pageX, y: pageY, w: width, h: height })

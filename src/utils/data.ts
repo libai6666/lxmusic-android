@@ -340,8 +340,25 @@ export const removeListMusics = async(ids: string[]): Promise<void> => {
 }
 
 
-export const getMusicUrl = async(musicInfo: LX.Music.MusicInfo, type: LX.Quality) => getData<string>(`${storageDataPrefix.musicUrl}${musicInfo.id}_${type}`).then((url) => url ?? '')
-export const saveMusicUrl = async(musicInfo: LX.Music.MusicInfo, type: LX.Quality, url: string) => saveData(`${storageDataPrefix.musicUrl}${musicInfo.id}_${type}`, url)
+// 音乐 URL 缓存：key 包含 source 防止跨平台 ID 碰撞；
+// 签名 URL 有时效性，缓存 30 分钟后过期
+const MUSIC_URL_CACHE_TTL = 30 * 60 * 1000
+
+const buildMusicUrlKey = (musicInfo: LX.Music.MusicInfo, type: LX.Quality) => `${storageDataPrefix.musicUrl}${musicInfo.source}_${musicInfo.id}_${type}`
+
+export const getMusicUrl = async(musicInfo: LX.Music.MusicInfo, type: LX.Quality) => {
+  const raw = await getData<string>(buildMusicUrlKey(musicInfo, type))
+  if (!raw) return ''
+  try {
+    const cache = JSON.parse(raw) as { url?: string, time?: number }
+    if (cache.url && cache.time && Date.now() - cache.time < MUSIC_URL_CACHE_TTL) {
+      return cache.url
+    }
+  } catch {}
+  // 过期或旧格式（纯字符串，无法判断时效）一律视为失效
+  return ''
+}
+export const saveMusicUrl = async(musicInfo: LX.Music.MusicInfo, type: LX.Quality, url: string) => saveData(buildMusicUrlKey(musicInfo, type), JSON.stringify({ url, time: Date.now() }))
 export const clearMusicUrl = async(keys?: string[]) => {
   if (!keys) keys = (await getAllKeys()).filter(key => key.startsWith(storageDataPrefix.musicUrl))
   await removeDataMultiple(keys)
@@ -527,7 +544,7 @@ const matchInfo = (scriptInfo: string) => {
   for (const [key, len] of Object.entries(INFO_NAMES) as Array<{ [K in keyof INFO_NAMES_Type]: [K, INFO_NAMES_Type[K]] }[keyof INFO_NAMES_Type]>) {
     infos[key] ||= ''
     if (infos[key] == null) infos[key] = ''
-    else if (infos[key]!.length > len) infos[key] = infos[key]!.substring(0, len) + '...'
+    else if (infos[key].length > len) infos[key] = infos[key].substring(0, len) + '...'
   }
 
   return infos as Record<keyof typeof INFO_NAMES, string>
@@ -554,12 +571,12 @@ export const addUserApi = async(script: string): Promise<LX.UserApi.UserApiInfo>
 }
 export const removeUserApi = async(ids: string[]) => {
   if (!userApis) return []
+  const idSet = new Set(ids)
   const _ids: string[] = []
   for (let index = userApis.length - 1; index > -1; index--) {
-    if (ids.includes(userApis[index].id)) {
+    if (idSet.has(userApis[index].id)) {
       _ids.push(`${userApiPrefix}${userApis[index].id}`)
       userApis.splice(index, 1)
-      ids.splice(index, 1)
     }
   }
   await saveData(userApiPrefix, userApis)
@@ -591,3 +608,8 @@ export const saveLocalExcludedIds = async(ids: string[]) => saveData(localExclud
 const defaultSourcesVersionKey = storageDataPrefix.defaultSourcesVersion
 export const getDefaultSourcesVersion = async() => getData<number>(defaultSourcesVersionKey).then(v => v ?? 0)
 export const saveDefaultSourcesVersion = async(version: number) => saveData(defaultSourcesVersionKey, version)
+
+// ========== Default Source IDs（记录由默认机制导入的源，升级时只清理这些） ==========
+const defaultSourceIdsKey = storageDataPrefix.defaultSourceIds
+export const getDefaultSourceIds = async() => getData<string[]>(defaultSourceIdsKey).then(ids => ids ?? [])
+export const saveDefaultSourceIds = async(ids: string[]) => saveData(defaultSourceIdsKey, ids)

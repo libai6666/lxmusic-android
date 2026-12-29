@@ -1,4 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?> 
-<network-security-config> 
-    <base-config cleartextTrafficPermitted="true" /> 
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  网络安全配置说明：
+
+  cleartextTrafficPermitted="true" 是必要妥协，不能收紧为域白名单，原因：
+  1. 音乐 CDN 边缘节点大量使用 HTTP 签名链接（尤其 kg/mg/wy 的低音质线路），
+     这些域名为动态分配的 CDN 节点（如 *.music.126.net、*.kuwo.cn 各边缘子域），无法枚举。
+  2. 自定义源（user api）允许用户导入任意 HTTPS/HTTP 接口地址，
+     阻断 cleartext 会导致部分社区源直接不可用。
+
+  风险提示：HTTP 明文传输理论上可被中间人篡改音频内容。
+  缓解措施（已在下载链路实现）：
+  - 下载完成后校验音频文件魔数（fileValidator.ts），非音频内容直接判定失败；
+  - 小于 32KB 或内容为 HTML/JSON 错误页的文件不会被接受；
+  - APK 自更新包强制 SHA-256 校验（见 src/core/init/version.js 说明）。
+
+  若未来各平台 CDN 全面 HTTPS 化，可将本配置收紧为：
+  <base-config cleartextTrafficPermitted="false" />
+  并按需为遗留 HTTP 域添加 domain-config 白名单。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
 </network-security-config>

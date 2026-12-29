@@ -1,0 +1,399 @@
+diff --git a/node_modules/react-native-fs/android/build/.transforms/44a5a076949fa46c140baa7e54f440f3/results.bin b/node_modules/react-native-fs/android/build/.transforms/44a5a076949fa46c140baa7e54f440f3/results.bin
+new file mode 100644
+index 0000000..0d259dd
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/.transforms/44a5a076949fa46c140baa7e54f440f3/results.bin
+@@ -0,0 +1 @@
++o/classes
+diff --git a/node_modules/react-native-fs/android/build/.transforms/44a5a076949fa46c140baa7e54f440f3/transformed/classes/classes_dex/classes.dex b/node_modules/react-native-fs/android/build/.transforms/44a5a076949fa46c140baa7e54f440f3/transformed/classes/classes_dex/classes.dex
+new file mode 100644
+index 0000000..5328640
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/.transforms/44a5a076949fa46c140baa7e54f440f3/transformed/classes/classes_dex/classes.dex differ
+diff --git a/node_modules/react-native-fs/android/build/generated/source/buildConfig/debug/com/rnfs/BuildConfig.java b/node_modules/react-native-fs/android/build/generated/source/buildConfig/debug/com/rnfs/BuildConfig.java
+new file mode 100644
+index 0000000..e0cffd4
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/generated/source/buildConfig/debug/com/rnfs/BuildConfig.java
+@@ -0,0 +1,10 @@
++/**
++ * Automatically generated file. DO NOT MODIFY
++ */
++package com.rnfs;
++
++public final class BuildConfig {
++  public static final boolean DEBUG = Boolean.parseBoolean("true");
++  public static final String LIBRARY_PACKAGE_NAME = "com.rnfs";
++  public static final String BUILD_TYPE = "debug";
++}
+diff --git a/node_modules/react-native-fs/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/AndroidManifest.xml b/node_modules/react-native-fs/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/AndroidManifest.xml
+new file mode 100644
+index 0000000..c729d05
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/AndroidManifest.xml
+@@ -0,0 +1,9 @@
++<?xml version="1.0" encoding="utf-8"?>
++<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++    package="com.rnfs" >
++
++    <uses-sdk android:minSdkVersion="21" />
++
++    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
++
++</manifest>
+\ No newline at end of file
+diff --git a/node_modules/react-native-fs/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/output-metadata.json b/node_modules/react-native-fs/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/output-metadata.json
+new file mode 100644
+index 0000000..9502bfe
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/output-metadata.json
+@@ -0,0 +1,18 @@
++{
++  "version": 3,
++  "artifactType": {
++    "type": "AAPT_FRIENDLY_MERGED_MANIFESTS",
++    "kind": "Directory"
++  },
++  "applicationId": "com.rnfs",
++  "variantName": "debug",
++  "elements": [
++    {
++      "type": "SINGLE",
++      "filters": [],
++      "attributes": [],
++      "outputFile": "AndroidManifest.xml"
++    }
++  ],
++  "elementType": "File"
++}
+\ No newline at end of file
+diff --git a/node_modules/react-native-fs/android/build/intermediates/aar_metadata/debug/writeDebugAarMetadata/aar-metadata.properties b/node_modules/react-native-fs/android/build/intermediates/aar_metadata/debug/writeDebugAarMetadata/aar-metadata.properties
+new file mode 100644
+index 0000000..1211b1e
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/aar_metadata/debug/writeDebugAarMetadata/aar-metadata.properties
+@@ -0,0 +1,6 @@
++aarFormatVersion=1.0
++aarMetadataVersion=1.0
++minCompileSdk=1
++minCompileSdkExtension=0
++minAndroidGradlePluginVersion=1.0.0
++coreLibraryDesugaringEnabled=false
+diff --git a/node_modules/react-native-fs/android/build/intermediates/annotation_processor_list/debug/javaPreCompileDebug/annotationProcessors.json b/node_modules/react-native-fs/android/build/intermediates/annotation_processor_list/debug/javaPreCompileDebug/annotationProcessors.json
+new file mode 100644
+index 0000000..9e26dfe
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/annotation_processor_list/debug/javaPreCompileDebug/annotationProcessors.json
+@@ -0,0 +1 @@
++{}
+\ No newline at end of file
+diff --git a/node_modules/react-native-fs/android/build/intermediates/compile_library_classes_jar/debug/bundleLibCompileToJarDebug/classes.jar b/node_modules/react-native-fs/android/build/intermediates/compile_library_classes_jar/debug/bundleLibCompileToJarDebug/classes.jar
+new file mode 100644
+index 0000000..f40690c
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/compile_library_classes_jar/debug/bundleLibCompileToJarDebug/classes.jar differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar b/node_modules/react-native-fs/android/build/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar
+new file mode 100644
+index 0000000..bee12a0
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/compile_symbol_list/debug/generateDebugRFile/R.txt b/node_modules/react-native-fs/android/build/intermediates/compile_symbol_list/debug/generateDebugRFile/R.txt
+new file mode 100644
+index 0000000..e69de29
+diff --git a/node_modules/react-native-fs/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties b/node_modules/react-native-fs/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties
+new file mode 100644
+index 0000000..b92c7a6
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties
+@@ -0,0 +1 @@
++#Fri Nov 06 16:35:44 CST 2026
+diff --git a/node_modules/react-native-fs/android/build/intermediates/incremental/debug/packageDebugResources/merger.xml b/node_modules/react-native-fs/android/build/intermediates/incremental/debug/packageDebugResources/merger.xml
+new file mode 100644
+index 0000000..cf51e8c
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/incremental/debug/packageDebugResources/merger.xml
+@@ -0,0 +1,2 @@
++<?xml version="1.0" encoding="utf-8"?>
++<merger version="3"><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main" generated-set="main$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\debug\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug" generated-set="debug$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\debug\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\build\generated\res\resValues\debug"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated" generated-set="generated$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\build\generated\res\resValues\debug"/></dataSet><mergedItems/></merger>
+\ No newline at end of file
+diff --git a/node_modules/react-native-fs/android/build/intermediates/incremental/mergeDebugJniLibFolders/merger.xml b/node_modules/react-native-fs/android/build/intermediates/incremental/mergeDebugJniLibFolders/merger.xml
+new file mode 100644
+index 0000000..131529f
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/incremental/mergeDebugJniLibFolders/merger.xml
+@@ -0,0 +1,2 @@
++<?xml version="1.0" encoding="utf-8"?>
++<merger version="3"><dataSet config="main" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\jniLibs"/></dataSet><dataSet config="debug" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\debug\jniLibs"/></dataSet></merger>
+\ No newline at end of file
+diff --git a/node_modules/react-native-fs/android/build/intermediates/incremental/mergeDebugShaders/merger.xml b/node_modules/react-native-fs/android/build/intermediates/incremental/mergeDebugShaders/merger.xml
+new file mode 100644
+index 0000000..05f9bc8
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/incremental/mergeDebugShaders/merger.xml
+@@ -0,0 +1,2 @@
++<?xml version="1.0" encoding="utf-8"?>
++<merger version="3"><dataSet config="main" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\shaders"/></dataSet><dataSet config="debug" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\debug\shaders"/></dataSet></merger>
+\ No newline at end of file
+diff --git a/node_modules/react-native-fs/android/build/intermediates/incremental/packageDebugAssets/merger.xml b/node_modules/react-native-fs/android/build/intermediates/incremental/packageDebugAssets/merger.xml
+new file mode 100644
+index 0000000..c9901d0
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/incremental/packageDebugAssets/merger.xml
+@@ -0,0 +1,2 @@
++<?xml version="1.0" encoding="utf-8"?>
++<merger version="3"><dataSet config="main" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\assets"/></dataSet><dataSet config="debug" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\debug\assets"/></dataSet><dataSet config="generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\build\intermediates\shader_assets\debug\compileDebugShaders\out"/></dataSet></merger>
+\ No newline at end of file
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/BuildConfig.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/BuildConfig.class
+new file mode 100644
+index 0000000..9c2c530
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/BuildConfig.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadParams$OnDownloadBegin.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadParams$OnDownloadBegin.class
+new file mode 100644
+index 0000000..4e93a0e
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadParams$OnDownloadBegin.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadParams$OnDownloadProgress.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadParams$OnDownloadProgress.class
+new file mode 100644
+index 0000000..0b1649c
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadParams$OnDownloadProgress.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadParams$OnTaskCompleted.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadParams$OnTaskCompleted.class
+new file mode 100644
+index 0000000..89340f3
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadParams$OnTaskCompleted.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadParams.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadParams.class
+new file mode 100644
+index 0000000..f8d9475
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadParams.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadResult.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadResult.class
+new file mode 100644
+index 0000000..7f806a6
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/DownloadResult.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/Downloader$1.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/Downloader$1.class
+new file mode 100644
+index 0000000..ad48c0f
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/Downloader$1.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/Downloader.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/Downloader.class
+new file mode 100644
+index 0000000..917bd74
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/Downloader.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/IORejectionException.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/IORejectionException.class
+new file mode 100644
+index 0000000..89c26af
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/IORejectionException.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$1.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$1.class
+new file mode 100644
+index 0000000..fd24dc1
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$1.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$2.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$2.class
+new file mode 100644
+index 0000000..df9d734
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$2.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$3.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$3.class
+new file mode 100644
+index 0000000..7cfd978
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$3.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$4.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$4.class
+new file mode 100644
+index 0000000..7b53183
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$4.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$5.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$5.class
+new file mode 100644
+index 0000000..2562c74
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$5.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$6.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$6.class
+new file mode 100644
+index 0000000..b7ed28f
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$6.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$7.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$7.class
+new file mode 100644
+index 0000000..42a603d
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$7.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$8.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$8.class
+new file mode 100644
+index 0000000..30c82b1
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$8.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$9.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$9.class
+new file mode 100644
+index 0000000..2949f51
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$9.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$CopyFileTask.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$CopyFileTask.class
+new file mode 100644
+index 0000000..1129cf7
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager$CopyFileTask.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager.class
+new file mode 100644
+index 0000000..287c0ff
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSManager.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSPackage.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSPackage.class
+new file mode 100644
+index 0000000..2a6d402
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/RNFSPackage.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadParams$onUploadBegin.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadParams$onUploadBegin.class
+new file mode 100644
+index 0000000..727771e
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadParams$onUploadBegin.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadParams$onUploadComplete.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadParams$onUploadComplete.class
+new file mode 100644
+index 0000000..713d093
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadParams$onUploadComplete.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadParams$onUploadProgress.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadParams$onUploadProgress.class
+new file mode 100644
+index 0000000..556c3b6
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadParams$onUploadProgress.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadParams.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadParams.class
+new file mode 100644
+index 0000000..ebb9eda
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadParams.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadResult.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadResult.class
+new file mode 100644
+index 0000000..a6b022a
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/UploadResult.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/Uploader$1.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/Uploader$1.class
+new file mode 100644
+index 0000000..8fcc4d6
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/Uploader$1.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/Uploader.class b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/Uploader.class
+new file mode 100644
+index 0000000..37d676f
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnfs/Uploader.class differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/local_only_symbol_list/debug/parseDebugLocalResources/R-def.txt b/node_modules/react-native-fs/android/build/intermediates/local_only_symbol_list/debug/parseDebugLocalResources/R-def.txt
+new file mode 100644
+index 0000000..78ac5b8
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/local_only_symbol_list/debug/parseDebugLocalResources/R-def.txt
+@@ -0,0 +1,2 @@
++R_DEF: Internal format may change without notice
++local
+diff --git a/node_modules/react-native-fs/android/build/intermediates/manifest_merge_blame_file/debug/processDebugManifest/manifest-merger-blame-debug-report.txt b/node_modules/react-native-fs/android/build/intermediates/manifest_merge_blame_file/debug/processDebugManifest/manifest-merger-blame-debug-report.txt
+new file mode 100644
+index 0000000..10ffd49
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/manifest_merge_blame_file/debug/processDebugManifest/manifest-merger-blame-debug-report.txt
+@@ -0,0 +1,11 @@
++1<?xml version="1.0" encoding="utf-8"?>
++2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++3    package="com.rnfs" >
++4
++5    <uses-sdk android:minSdkVersion="21" />
++6
++7    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
++7-->D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml:4:1-77
++7-->D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml:4:18-74
++8
++9</manifest>
+diff --git a/node_modules/react-native-fs/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml b/node_modules/react-native-fs/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml
+new file mode 100644
+index 0000000..c729d05
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml
+@@ -0,0 +1,9 @@
++<?xml version="1.0" encoding="utf-8"?>
++<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++    package="com.rnfs" >
++
++    <uses-sdk android:minSdkVersion="21" />
++
++    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
++
++</manifest>
+\ No newline at end of file
+diff --git a/node_modules/react-native-fs/android/build/intermediates/navigation_json/debug/extractDeepLinksDebug/navigation.json b/node_modules/react-native-fs/android/build/intermediates/navigation_json/debug/extractDeepLinksDebug/navigation.json
+new file mode 100644
+index 0000000..0637a08
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/navigation_json/debug/extractDeepLinksDebug/navigation.json
+@@ -0,0 +1 @@
++[]
+\ No newline at end of file
+diff --git a/node_modules/react-native-fs/android/build/intermediates/nested_resources_validation_report/debug/generateDebugResources/nestedResourcesValidationReport.txt b/node_modules/react-native-fs/android/build/intermediates/nested_resources_validation_report/debug/generateDebugResources/nestedResourcesValidationReport.txt
+new file mode 100644
+index 0000000..08f4ebe
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/nested_resources_validation_report/debug/generateDebugResources/nestedResourcesValidationReport.txt
+@@ -0,0 +1 @@
++0 Warning/Error
+\ No newline at end of file
+diff --git a/node_modules/react-native-fs/android/build/intermediates/runtime_library_classes_jar/debug/bundleLibRuntimeToJarDebug/classes.jar b/node_modules/react-native-fs/android/build/intermediates/runtime_library_classes_jar/debug/bundleLibRuntimeToJarDebug/classes.jar
+new file mode 100644
+index 0000000..9a4ca3d
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/intermediates/runtime_library_classes_jar/debug/bundleLibRuntimeToJarDebug/classes.jar differ
+diff --git a/node_modules/react-native-fs/android/build/intermediates/symbol_list_with_package_name/debug/generateDebugRFile/package-aware-r.txt b/node_modules/react-native-fs/android/build/intermediates/symbol_list_with_package_name/debug/generateDebugRFile/package-aware-r.txt
+new file mode 100644
+index 0000000..f6ba860
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/intermediates/symbol_list_with_package_name/debug/generateDebugRFile/package-aware-r.txt
+@@ -0,0 +1 @@
++com.rnfs
+diff --git a/node_modules/react-native-fs/android/build/outputs/logs/manifest-merger-debug-report.txt b/node_modules/react-native-fs/android/build/outputs/logs/manifest-merger-debug-report.txt
+new file mode 100644
+index 0000000..d087a09
+--- /dev/null
++++ b/node_modules/react-native-fs/android/build/outputs/logs/manifest-merger-debug-report.txt
+@@ -0,0 +1,21 @@
++-- Merging decision tree log ---
++manifest
++ADDED from D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml:2:1-5:12
++INJECTED from D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml:2:1-5:12
++	package
++		ADDED from D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml:3:5-23
++		INJECTED from D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml
++	xmlns:android
++		ADDED from D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml:2:11-69
++uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
++ADDED from D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml:4:1-77
++	android:name
++		ADDED from D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml:4:18-74
++uses-sdk
++INJECTED from D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml reason: use-sdk injection requested
++INJECTED from D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml
++INJECTED from D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml
++	android:targetSdkVersion
++		INJECTED from D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml
++	android:minSdkVersion
++		INJECTED from D:\code\GithubProject\lxmusic-android\node_modules\react-native-fs\android\src\main\AndroidManifest.xml
+diff --git a/node_modules/react-native-fs/android/build/tmp/compileDebugJavaWithJavac/previous-compilation-data.bin b/node_modules/react-native-fs/android/build/tmp/compileDebugJavaWithJavac/previous-compilation-data.bin
+new file mode 100644
+index 0000000..ebbdbe6
+Binary files /dev/null and b/node_modules/react-native-fs/android/build/tmp/compileDebugJavaWithJavac/previous-compilation-data.bin differ
+diff --git a/node_modules/react-native-fs/android/src/main/java/com/rnfs/Downloader.java b/node_modules/react-native-fs/android/src/main/java/com/rnfs/Downloader.java
+index 4da698e..44593c9 100644
+--- a/node_modules/react-native-fs/android/src/main/java/com/rnfs/Downloader.java
++++ b/node_modules/react-native-fs/android/src/main/java/com/rnfs/Downloader.java
+@@ -72,16 +72,38 @@ public class Downloader extends AsyncTask<DownloadParams, long[], DownloadResult
+         )
+       );
+ 
+-      if (isRedirect) {
++      int redirectCount = 0;
++      while (isRedirect && redirectCount < 5) {
+         String redirectURL = connection.getHeaderField("Location");
++        URL baseURL = connection.getURL();
+         connection.disconnect();
+ 
+-        connection = (HttpURLConnection) new URL(redirectURL).openConnection();
+-        connection.setConnectTimeout(5000);
++        connection = (HttpURLConnection) new URL(baseURL, redirectURL).openConnection();
++
++        ReadableMapKeySetIterator redirectIterator = param.headers.keySetIterator();
++        while (redirectIterator.hasNextKey()) {
++          String key = redirectIterator.nextKey();
++          String value = param.headers.getString(key);
++          connection.setRequestProperty(key, value);
++        }
++
++        connection.setConnectTimeout(param.connectionTimeout);
++        connection.setReadTimeout(param.readTimeout);
+         connection.connect();
+ 
+         statusCode = connection.getResponseCode();
+         lengthOfFile = getContentLength(connection);
++        redirectCount++;
++
++        isRedirect = (
++          statusCode != HttpURLConnection.HTTP_OK &&
++          (
++            statusCode == HttpURLConnection.HTTP_MOVED_PERM ||
++            statusCode == HttpURLConnection.HTTP_MOVED_TEMP ||
++            statusCode == 307 ||
++            statusCode == 308
++          )
++        );
+       }
+       if(statusCode >= 200 && statusCode < 300) {
+         Map<String, List<String>> headers = connection.getHeaderFields();

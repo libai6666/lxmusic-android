@@ -19,7 +19,7 @@ export const handlePlayAll = async() => {
 export const handlePlayLater = (
   musicInfo: LX.Music.MusicInfoLocal,
   selectedList: LocalMusicInfo[],
-  onDone: () => void
+  onDone: () => void,
 ) => {
   if (selectedList.length) {
     addTempPlayList(selectedList.map(s => ({ listId: 'local', musicInfo: s })))
@@ -32,7 +32,7 @@ export const handlePlayLater = (
 export const handleRemove = async(
   musicInfo: LX.Music.MusicInfoLocal,
   selectedList: LocalMusicInfo[],
-  onDone: () => void
+  onDone: () => void,
 ) => {
   const list = selectedList.length > 0 ? selectedList : [musicInfo as LocalMusicInfo]
   const message = list.length > 1
@@ -54,7 +54,7 @@ export const handleRemove = async(
 
 export const handleAddToList = (
   musicInfo: LX.Music.MusicInfoLocal,
-  selectedList: LocalMusicInfo[]
+  selectedList: LocalMusicInfo[],
 ) => {
   // This will be handled by MusicAddModal
 }
@@ -62,7 +62,7 @@ export const handleAddToList = (
 export const handleDeleteFile = async(
   musicInfo: LX.Music.MusicInfoLocal,
   selectedList: LocalMusicInfo[],
-  onDone: () => void
+  onDone: () => void,
 ) => {
   const list = selectedList.length > 0 ? selectedList : [musicInfo as LocalMusicInfo]
   const message = list.length > 1

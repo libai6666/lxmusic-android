@@ -83,6 +83,7 @@ export const storageDataPrefix = {
   localFolders: '@local_folders',
   localExcludedIds: '@local_excluded_ids',
   defaultSourcesVersion: '@default_sources_version',
+  defaultSourceIds: '@default_source_ids',
 } as const
 
 // v0.x.x 版本的 data keys

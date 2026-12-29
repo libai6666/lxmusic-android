@@ -1,16 +1,14 @@
 import { LIST_IDS } from '@/config/constant'
-import { addListMusics, setTempList } from '@/core/list'
+import { setTempList } from '@/core/list'
 import { playList, playNext } from '@/core/player/player'
 import { addTempPlayList } from '@/core/player/tempPlayList'
 import settingState from '@/store/setting/state'
-import { getListMusicSync } from '@/utils/listManage'
 import { confirmDialog, openUrl, shareMusic, toast } from '@/utils/tools'
 import { addDislikeInfo, hasDislike } from '@/core/dislikeList'
 import playerState from '@/store/player/state'
 import musicSdk from '@/utils/musicSdk'
 import { toOldMusicInfo } from '@/utils'
 import { addToDownloadQueue } from '@/core/download'
-import { externalStorageDirectoryPath } from '@/utils/fs'
 
 export const handlePlay = async(list: LX.Music.MusicInfoOnline[], index: number) => {
   if (!list.length) return
@@ -57,38 +55,34 @@ export const handleDislikeMusic = async(musicInfo: LX.Music.MusicInfoOnline) => 
 // 权限检查状态缓存
 let hasStoragePermissionCache: boolean | null = null
 
-export const handleDownload = (musicInfo: LX.Music.MusicInfoOnline, selectedList?: LX.Music.MusicInfoOnline[]) => {
-  // 立即添加到下载队列（不阻塞UI）
-  if (selectedList && selectedList.length > 0) {
-    selectedList.forEach(music => {
-      addToDownloadQueue(music)
-    })
-    toast(global.i18n.t('download_add_success'))
-  } else {
-    addToDownloadQueue(musicInfo)
-    toast(global.i18n.t('download_add_success'))
-  }
-
-  // 异步检查权限（不阻塞UI）
-  void (async() => {
-    // 如果已经检查过权限，直接返回
-    if (hasStoragePermissionCache !== null) {
-      return
-    }
-
+export const handleDownload = async(musicInfo: LX.Music.MusicInfoOnline, selectedList?: LX.Music.MusicInfoOnline[]) => {
+  // 先检查存储权限再入队，避免无权限时任务立即失败
+  if (hasStoragePermissionCache == null) {
+    let granted = true
     try {
       const { requestStoragePermission } = await import('@/utils/tools')
-      const hasPermission = await requestStoragePermission()
-      hasStoragePermissionCache = hasPermission
-      
-      if (!hasPermission) {
-        toast(global.i18n.t('storage_permission_tip_request'))
-      }
-    } catch (error) {
-      console.log('权限检查失败:', error)
-      // 权限检查失败时继续执行，因为可能是设备不需要权限
-      hasStoragePermissionCache = true
+      granted = await requestStoragePermission()
+    } catch {
+      // 权限检查异常时继续执行，可能是设备不需要权限
+      granted = true
     }
-  })()
+    hasStoragePermissionCache = granted
+  }
+
+  if (!hasStoragePermissionCache) {
+    toast(global.i18n.t('storage_permission_tip_request'))
+    return
+  }
+
+  if (selectedList && selectedList.length > 0) {
+    let addedCount = 0
+    for (const music of selectedList) {
+      if (addToDownloadQueue(music)) addedCount++
+    }
+    toast(addedCount > 0 ? global.i18n.t('download_add_success') : global.i18n.t('download_add_duplicate'))
+  } else {
+    const added = addToDownloadQueue(musicInfo)
+    toast(added ? global.i18n.t('download_add_success') : global.i18n.t('download_add_duplicate'))
+  }
 }
 

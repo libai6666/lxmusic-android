@@ -21,7 +21,8 @@
     "clear:full": "git clean -fdx -e android/keystore.properties -e android/app/*.keystore",
     "build:theme": "node src/theme/themes/createThemes.js",
     "publish": "node publish",
-    "bump": "node publish/bumpVersion.js"
+    "bump": "node publish/bumpVersion.js",
+    "postinstall": "patch-package"
   },
   "engines": {
     "node": ">= 18",
@@ -89,6 +90,7 @@
     "eslint-config-standard-with-typescript": "^43.0.1",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
+    "patch-package": "^8.0.1",
     "typescript": "^5.8.3"
   }
 }

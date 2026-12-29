@@ -67,7 +67,7 @@ export default memo(({ item, index, isMultiSelectMode, isSelected, onPress, onLo
   const musicInfo = item.metadata.musicInfo
 
   return (
-    <TouchableOpacity 
+    <TouchableOpacity
       style={{ ...styles.listItem, height: ITEM_HEIGHT, backgroundColor: isSelected ? theme['c-primary-light-400-alpha-400'] : 'rgba(0,0,0,0)' }}
       onPress={onPress}
       onLongPress={onLongPress}
@@ -76,10 +76,10 @@ export default memo(({ item, index, isMultiSelectMode, isSelected, onPress, onLo
       <View style={styles.listItemLeft}>
         {isMultiSelectMode ? (
           <View style={styles.checkbox}>
-            <Icon 
-              name={isSelected ? 'checkbox-marked' : 'checkbox-blank-outline'} 
-              style={{ color: isSelected ? theme['c-primary-font'] : theme['c-300'] }} 
-              size={20} 
+            <Icon
+              name={isSelected ? 'checkbox-marked' : 'checkbox-blank-outline'}
+              style={{ color: isSelected ? theme['c-primary-font'] : theme['c-300'] }}
+              size={20}
             />
           </View>
         ) : (

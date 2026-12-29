@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react'
 import { View, TouchableOpacity, StyleSheet } from 'react-native'
 import { useTheme } from '@/store/theme/hook'
 import { useI18n } from '@/lang'
-import { useLocalList, useLocalStats, useScanning } from '@/store/local'
+import { useLocalList, useLocalStats, useScanning, localAction } from '@/store/local'
 import Text from '@/components/common/Text'
 import { Icon } from '@/components/common/Icon'
 import List, { type ListType } from './List'
@@ -12,7 +12,7 @@ import MultipleModeBar, { type SelectMode, type MultipleModeBarType } from './Mu
 import { handlePlay, handlePlayLater, handleRemove, handleDeleteFile } from './listAction'
 import ListMusicAdd, { type MusicAddModalType as ListMusicAddType } from '@/components/MusicAddModal'
 import ListMusicMultiAdd, { type MusicMultiAddModalType as ListAddMultiType } from '@/components/MusicMultiAddModal'
-import { localAction } from '@/store/local'
+
 
 export default () => {
   const theme = useTheme()

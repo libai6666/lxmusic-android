@@ -564,6 +564,7 @@
   "download": "下載",
   "download_batch": "批次下載",
   "download_add_success": "已新增至下載清單",
+  "download_add_duplicate": "已在下載列表中，無需重複添加",
   "download_btn_cancel": "取消下載",
   "download_btn_pause": "暫停",
   "download_btn_pause_all": "全部暫停",
@@ -585,7 +586,7 @@
   "download_config_file_name_1": "歌曲名 - 藝人",
   "download_config_file_name_2": "藝人 - 歌曲名",
   "download_config_file_name_3": "歌曲名",
-  "download_config_embed_content": "嵌入到音訊檔案的內容",
+  "download_config_embed_content": "嵌入到音訊檔案的內容（僅 MP3 支援寫入標籤，其他格式將儲存為同名旁車檔案）",
   "download_config_embed_cover": "嵌入封面",
   "download_config_embed_lyric": "嵌入歌詞",
   "download_config_embed_lyric_translation": "同時嵌入翻譯歌詞（如果有）",
@@ -605,5 +606,8 @@
   "download_status_run": "下載中",
   "download_status_waiting": "等待中",
   "unit_song": "首",
-  "nav_download": "下載"
+  "nav_download": "下載",
+  "download_remove_completed": "移除已完成",
+  "download_remove_completed_tip": "確定要移除選中的 {count} 個已完成任務嗎？（僅從列表移除，不刪除檔案）",
+  "download_remove_completed_success": "已成功移除 {count} 個任務"
 }

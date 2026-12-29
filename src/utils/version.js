@@ -1,5 +1,5 @@
 import { httpGet } from '@/utils/request'
-import { downloadFile, stopDownload, temporaryDirectoryPath, unlink, existsFile } from '@/utils/fs'
+import { downloadFile, stopDownload, temporaryDirectoryPath, unlink, existsFile, hash } from '@/utils/fs'
 import { getSupportedAbis, installApk } from '@/utils/nativeModules/utils'
 import { APP_PROVIDER_NAME } from '@/config/constant'
 
@@ -104,14 +104,34 @@ const getTargetAbi = async() => {
   return abis[abis.length - 1]
 }
 
-const getApkUrl = async(version) => {
+/**
+ * 解析目标 ABI 的 APK 地址与可选 SHA256
+ * 清单支持两种 hash 形式（由 release CI 生成时写入）：
+ * 1. assets: { "arm64-v8a": { url, sha256 } }（对象形式）
+ * 2. sha256: { "arm64-v8a": "<hex>" }（顶层映射，兼容字符串形式的 assets）
+ */
+const getApkInfo = async(version) => {
   const abi = await getTargetAbi()
+  let url = null
+  let fileHash = null
+
   const assets = latestManifest?.version == version ? latestManifest.assets : null
   if (assets) {
-    const url = assets[abi] ?? assets.universal
-    if (url) return url
+    const asset = assets[abi] ?? assets.universal
+    if (typeof asset === 'string') {
+      url = asset
+    } else if (asset && typeof asset === 'object') {
+      url = asset.url ?? null
+      fileHash = asset.sha256 ?? null
+    }
   }
-  return `https://github.com/${UPDATE_REPO}/releases/download/v${version}/lx-music-mobile-v${version}-${abi}.apk`
+  if (!url) {
+    url = `https://github.com/${UPDATE_REPO}/releases/download/v${version}/lx-music-mobile-v${version}-${abi}.apk`
+  }
+  if (!fileHash && latestManifest?.sha256 && typeof latestManifest.sha256 === 'object') {
+    fileHash = latestManifest.sha256[abi] ?? latestManifest.sha256.universal ?? null
+  }
+  return { url, sha256: fileHash ? String(fileHash).toLowerCase() : null }
 }
 
 let downloadJobId = null
@@ -145,11 +165,15 @@ const tryDownload = (url, savePath, onDownload) => {
  * 下载新版本 APK：依次尝试加速代理与直连，失败自动切换下一个地址
  */
 export const downloadNewVersion = async(version, onDownload = noop) => {
-  const url = await getApkUrl(version)
+  const { url, sha256 } = await getApkInfo(version)
   const savePath = temporaryDirectoryPath + '/lx-music-mobile.apk'
 
   if (downloadJobId) stopDownload(downloadJobId)
   canceled = false
+
+  if (!sha256) {
+    console.warn('[updater] manifest has no sha256 for this asset, integrity cannot be verified')
+  }
 
   let lastError = null
   for (const candidate of urlCandidates(url)) {
@@ -157,6 +181,16 @@ export const downloadNewVersion = async(version, onDownload = noop) => {
     try {
       console.log('[updater] downloading', candidate)
       await tryDownload(candidate, savePath, onDownload)
+
+      // 完整性校验：清单提供 sha256 时必须匹配，否则视为被篡改并拒绝安装
+      if (sha256) {
+        const actualHash = (await hash(savePath, 'sha256')).toLowerCase()
+        if (actualHash !== sha256) {
+          throw new Error(`sha256 mismatch (expected ${sha256.slice(0, 16)}..., got ${actualHash.slice(0, 16)}...)`)
+        }
+        console.log('[updater] sha256 verified')
+      }
+
       downloadJobId = null
       apkSavePath = savePath
       return updateApp()

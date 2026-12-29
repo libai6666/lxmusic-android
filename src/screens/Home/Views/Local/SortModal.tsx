@@ -13,7 +13,7 @@ export interface SortModalType {
   hide: () => void
 }
 
-const sortTypes: { id: SortType, labelKey: string }[] = [
+const sortTypes: Array<{ id: SortType, labelKey: string }> = [
   { id: 'name', labelKey: 'local_sort_name' },
   { id: 'singer', labelKey: 'local_sort_singer' },
   { id: 'album', labelKey: 'local_sort_album' },
@@ -22,7 +22,7 @@ const sortTypes: { id: SortType, labelKey: string }[] = [
   { id: 'size', labelKey: 'local_sort_size' },
 ]
 
-const sortOrders: { id: SortOrder, labelKey: string }[] = [
+const sortOrders: Array<{ id: SortOrder, labelKey: string }> = [
   { id: 'asc', labelKey: 'local_sort_asc' },
   { id: 'desc', labelKey: 'local_sort_desc' },
 ]
@@ -34,8 +34,8 @@ export default forwardRef<SortModalType, {}>((_, ref) => {
   const [visible, setVisible] = useState(false)
 
   useImperativeHandle(ref, () => ({
-    show: () => setVisible(true),
-    hide: () => setVisible(false),
+    show: () => { setVisible(true) },
+    hide: () => { setVisible(false) },
   }))
 
   const handleClose = useCallback(() => {
@@ -69,13 +69,13 @@ export default forwardRef<SortModalType, {}>((_, ref) => {
                   styles.option,
                   sortType === item.id && { backgroundColor: theme['c-primary-light-400-alpha-200'] },
                 ]}
-                onPress={() => handleSortTypeChange(item.id)}
+                onPress={() => { handleSortTypeChange(item.id) }}
               >
                 <Text
                   size={14}
                   color={sortType === item.id ? theme['c-primary-font'] : theme['c-font']}
                 >
-                  {t(item.labelKey)}
+                  {t(item.labelKey as any)}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -94,13 +94,13 @@ export default forwardRef<SortModalType, {}>((_, ref) => {
                   styles.option,
                   sortOrder === item.id && { backgroundColor: theme['c-primary-light-400-alpha-200'] },
                 ]}
-                onPress={() => handleSortOrderChange(item.id)}
+                onPress={() => { handleSortOrderChange(item.id) }}
               >
                 <Text
                   size={14}
                   color={sortOrder === item.id ? theme['c-primary-font'] : theme['c-font']}
                 >
-                  {t(item.labelKey)}
+                  {t(item.labelKey as any)}
                 </Text>
               </TouchableOpacity>
             ))}

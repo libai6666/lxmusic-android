@@ -17,7 +17,7 @@ export default ({ onShowMenu, onBatchClean, onRemoveCompleted }: {
   const list = useDownloadList()
   const flatListRef = useRef<FlatList>(null)
   const multipleModeBarRef = useRef<MultipleModeBarType>(null)
-  
+
   // 多选模式状态
   const [isMultiSelectMode, setIsMultiSelectMode] = useState(false)
   const [selectMode, setSelectMode] = useState<SelectMode>('single')
@@ -114,10 +114,10 @@ export default ({ onShowMenu, onBatchClean, onRemoveCompleted }: {
       }
       prevSelectIndexRef.current = pressIndex
     }
-    
+
     selectedListRef.current = newList
     setSelectedList(newList)
-    
+
     // 更新全选状态
     const isAllSelected = newList.length > 0 && newList.length === list.length
     multipleModeBarRef.current?.setIsSelectAll(isAllSelected)
