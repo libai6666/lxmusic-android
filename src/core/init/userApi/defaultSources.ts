@@ -3,6 +3,7 @@ import { importUserApi, removeUserApi } from '@/core/userApi'
 import { setApiSource } from '@/core/apiSource'
 import { getUserApiList, getDefaultSourcesVersion, saveDefaultSourcesVersion, getDefaultSourceIds, saveDefaultSourceIds } from '@/utils/data'
 import { log } from '@/utils/log'
+import settingState from '@/store/setting/state'
 
 const FETCH_TIMEOUT = 12_000
 
@@ -119,6 +120,8 @@ export const initDefaultMusicSources = async(): Promise<void> => {
       return
     }
 
+    const prevSelectedApi = settingState.setting['common.apiSource']
+
     if (existingApis.length > 0 && storedVersion < DEFAULT_SOURCES_VERSION) {
       // 版本升级：只清除旧的默认源，保留用户手动导入的源
       log.info(`[DefaultSources] Upgrading default sources: v${storedVersion} -> v${DEFAULT_SOURCES_VERSION}`)
@@ -150,6 +153,14 @@ export const initDefaultMusicSources = async(): Promise<void> => {
     }
 
     await importAllDefaultSources()
+
+    // 升级后恢复原选中源：默认源重导会切到第一个默认源，
+    // 若用户原选中的源（如手动导入的自定义源）仍存在则切回
+    const apisAfterImport = await getUserApiList()
+    if (prevSelectedApi && prevSelectedApi != settingState.setting['common.apiSource'] && apisAfterImport.some(api => api.id == prevSelectedApi)) {
+      log.info(`[DefaultSources] Restoring previous source selection: ${prevSelectedApi}`)
+      setApiSource(prevSelectedApi)
+    }
   } catch (error: any) {
     log.error(`[DefaultSources] Initialization failed: ${error.message}`)
   }
