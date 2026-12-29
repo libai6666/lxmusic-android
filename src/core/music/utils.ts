@@ -283,12 +283,13 @@ export const getOnlineOtherSourceMusicUrl = async({ musicInfos, quality, onToggl
 /**
  * 获取在线音乐URL
  */
-export const handleGetOnlineMusicUrl = async({ musicInfo, quality, onToggleSource, isRefresh, allowToggleSource }: {
+export const handleGetOnlineMusicUrl = async({ musicInfo, quality, onToggleSource, isRefresh, allowToggleSource, forceOtherSource = false }: {
   musicInfo: LX.Music.MusicInfoOnline
   quality?: LX.Quality
   isRefresh: boolean
   allowToggleSource: boolean
   onToggleSource: (musicInfo?: LX.Music.MusicInfoOnline) => void
+  forceOtherSource?: boolean
 }): Promise<{
   url: string
   musicInfo: LX.Music.MusicInfoOnline
@@ -298,6 +299,21 @@ export const handleGetOnlineMusicUrl = async({ musicInfo, quality, onToggleSourc
   if (!await global.lx.apiInitPromise[0]) throw new Error('source init failed')
   // console.log(musicInfo.source)
   const targetQuality = quality ?? getPlayQuality(settingState.setting['player.playQuality'], musicInfo)
+
+  // 强制换源：跳过原源直接搜索其他平台（用于下载传输层失败后的兜底换源）
+  if (forceOtherSource) {
+    if (!allowToggleSource) throw new Error('源获取失败')
+    onToggleSource()
+    const otherSource = await getOtherSource(musicInfo)
+    if (!otherSource.length) throw new Error('没有找到其他可用的源')
+    return getOnlineOtherSourceMusicUrl({
+      musicInfos: [...otherSource],
+      onToggleSource,
+      quality,
+      isRefresh,
+      retryedSource: [musicInfo.source],
+    })
+  }
 
   let reqPromise
   try {

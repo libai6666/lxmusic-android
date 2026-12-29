@@ -52,24 +52,20 @@ export const handleDislikeMusic = async(musicInfo: LX.Music.MusicInfoOnline) => 
   }
 }
 
-// 权限检查状态缓存
-let hasStoragePermissionCache: boolean | null = null
-
 export const handleDownload = async(musicInfo: LX.Music.MusicInfoOnline, selectedList?: LX.Music.MusicInfoOnline[]) => {
-  // 先检查存储权限再入队，避免无权限时任务立即失败
-  if (hasStoragePermissionCache == null) {
-    let granted: boolean | null = true
-    try {
-      const { requestStoragePermission } = await import('@/utils/tools')
-      granted = await requestStoragePermission()
-    } catch {
-      // 权限检查异常时继续执行，可能是设备不需要权限
-      granted = true
-    }
-    hasStoragePermissionCache = granted
+  // 先检查存储权限再入队，避免无权限时任务立即失败。
+  // 不做会话级缓存：用户在系统设置撤销权限后，下次入队能立即感知；
+  // 已授权时系统级检查本身很快（无弹窗），批量添加的开销可以忽略。
+  let granted: boolean | null = true
+  try {
+    const { requestStoragePermission } = await import('@/utils/tools')
+    granted = await requestStoragePermission()
+  } catch {
+    // 权限检查异常时继续执行，可能是设备不需要权限
+    granted = true
   }
 
-  if (!hasStoragePermissionCache) {
+  if (!granted) {
     toast(global.i18n.t('storage_permission_tip_request'))
     return
   }

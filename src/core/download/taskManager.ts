@@ -430,6 +430,59 @@ const runDownloadTask = async(taskId: string, task: LX.Download.ListItem, contro
   // 跨尝试跟踪当前 URL：HTTP 错误/内容校验失败时刷新，纯网络中断时复用
   let currentUrl = task.metadata.url
 
+  // 下载完成后的收尾逻辑（扩展名修正+原子移动+标记完成+元数据），循环内与换源兜底共用
+  const finalizeDownload = async(tmpPath: string): Promise<void> => {
+    // 校验通过后按文件魔数修正扩展名（如 tx 128k 实际返回 m4a）
+    let finalFilePath = filePath
+    let finalFileName = task.metadata.fileName
+    let finalExt: LX.Download.ListItem['metadata']['ext'] = task.metadata.ext
+    try {
+      const headBytes = await readFileHeadBytes(tmpPath)
+      const detectedExt = detectAudioExt(headBytes)
+      if (detectedExt && detectedExt !== task.metadata.ext) {
+        const baseName = task.metadata.fileName.replace(/\.[^/.]+$/, '')
+        finalExt = detectedExt as LX.Download.ListItem['metadata']['ext']
+        finalFileName = `${baseName}.${detectedExt}`
+        finalFilePath = `${dirPath}/${finalFileName}`
+        log.info(`[下载] 按文件内容修正扩展名: ${task.metadata.ext} -> ${detectedExt}`)
+      }
+    } catch (error: any) {
+      log.warn(`[下载] 扩展名检测失败，沿用原扩展名: ${error.message}`)
+    }
+
+    // 校验通过，原子性移动到最终路径
+    if (await existsFile(finalFilePath)) await unlink(finalFilePath).catch(() => {})
+    await moveToFinalPath(tmpPath, finalFilePath)
+    // RNFS copy 兜底删除源文件可能失败，显式清理一次（已不存在则无操作）
+    await unlink(tmpPath).catch(() => {})
+    if (finalFilePath != filePath) {
+      downloadAction.updateTask(taskId, {
+        metadata: {
+          ...task.metadata,
+          ext: finalExt,
+          fileName: finalFileName,
+          filePath: finalFilePath,
+        },
+      })
+    }
+
+    const fileStat = await stat(finalFilePath)
+    downloadAction.updateTask(taskId, {
+      status: 'completed',
+      isComplate: true,
+      statusText: '下载完成',
+      progress: 1,
+      downloaded: fileStat.size,
+      total: fileStat.size,
+      finishTime: Date.now(),
+    })
+
+    // 异步处理元数据（不阻塞主流程）
+    void embedMetadata(taskId, task).catch((error: any) => {
+      log.error(`嵌入元数据失败（不影响下载）: ${error.message}`, error)
+    })
+  }
+
   let attemptTempPath = tempPath
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     if (control.cancelled) return
@@ -466,55 +519,7 @@ const runDownloadTask = async(taskId: string, task: LX.Download.ListItem, contro
       await downloadOnce({ url: currentUrl, tempPath: attemptTempPath, taskId, task, control })
       if (control.cancelled) return
 
-      // 校验通过后按文件魔数修正扩展名（如 tx 128k 实际返回 m4a）
-      let finalFilePath = filePath
-      let finalFileName = task.metadata.fileName
-      let finalExt: LX.Download.ListItem['metadata']['ext'] = task.metadata.ext
-      try {
-        const headBytes = await readFileHeadBytes(attemptTempPath)
-        const detectedExt = detectAudioExt(headBytes)
-        if (detectedExt && detectedExt !== task.metadata.ext) {
-          const baseName = task.metadata.fileName.replace(/\.[^/.]+$/, '')
-          finalExt = detectedExt as LX.Download.ListItem['metadata']['ext']
-          finalFileName = `${baseName}.${detectedExt}`
-          finalFilePath = `${dirPath}/${finalFileName}`
-          log.info(`[下载] 按文件内容修正扩展名: ${task.metadata.ext} -> ${detectedExt}`)
-        }
-      } catch (error: any) {
-        log.warn(`[下载] 扩展名检测失败，沿用原扩展名: ${error.message}`)
-      }
-
-      // 校验通过，原子性移动到最终路径
-      if (await existsFile(finalFilePath)) await unlink(finalFilePath).catch(() => {})
-      await moveToFinalPath(attemptTempPath, finalFilePath)
-      // RNFS copy 兜底删除源文件可能失败，显式清理一次（已不存在则无操作）
-      await unlink(attemptTempPath).catch(() => {})
-      if (finalFilePath != filePath) {
-        downloadAction.updateTask(taskId, {
-          metadata: {
-            ...task.metadata,
-            ext: finalExt,
-            fileName: finalFileName,
-            filePath: finalFilePath,
-          },
-        })
-      }
-
-      const fileStat = await stat(filePath)
-      downloadAction.updateTask(taskId, {
-        status: 'completed',
-        isComplate: true,
-        statusText: '下载完成',
-        progress: 1,
-        downloaded: fileStat.size,
-        total: fileStat.size,
-        finishTime: Date.now(),
-      })
-
-      // 异步处理元数据（不阻塞主流程）
-      void embedMetadata(taskId, task).catch((error: any) => {
-        log.error(`嵌入元数据失败（不影响下载）: ${error.message}`, error)
-      })
+      await finalizeDownload(attemptTempPath)
       return
     } catch (error: any) {
       // 清理本次尝试残留的临时文件
@@ -535,6 +540,36 @@ const runDownloadTask = async(taskId: string, task: LX.Download.ListItem, contro
   }
 
   if (control.cancelled) return
+
+  // 传输层重试耗尽后的兜底：强制跳过原源，搜索其他平台做最后一次尝试
+  if (autoSwitchSource) {
+    try {
+      log.info(`[下载] 重试耗尽，强制换源尝试: ${task.metadata.musicInfo.source}`)
+      downloadAction.updateTaskStatus(taskId, 'run', '重试失败，正在换源下载...')
+      const switchUrl = await getMusicUrl({
+        musicInfo: task.metadata.musicInfo,
+        quality: task.metadata.quality,
+        isRefresh: true,
+        allowToggleSource: true,
+        forceOtherSource: true,
+        onToggleSource: (toggleMusicInfo) => {
+          log.info(`[下载] 强制换源: ${task.metadata.musicInfo.source} -> ${toggleMusicInfo?.source ?? 'unknown'}`)
+        },
+      })
+      if (control.cancelled) return
+      const switchTempPath = `${tempPath}~sw`
+      await unlink(switchTempPath).catch(() => {})
+      await downloadOnce({ url: switchUrl, tempPath: switchTempPath, taskId, task, control })
+      if (control.cancelled) return
+      await finalizeDownload(switchTempPath)
+      log.info('[下载] 强制换源下载成功')
+      return
+    } catch (error: any) {
+      log.warn(`[下载] 强制换源也失败: ${error.message}`)
+      await unlink(`${tempPath}~sw`).catch(() => {})
+    }
+  }
+
   throw lastError ?? new Error('下载失败')
 }
 
