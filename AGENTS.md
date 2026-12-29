@@ -17,7 +17,7 @@ SDK 内含：platforms android-35/36、build-tools 35.0.0/36.0.0/34.0.0、NDK 26
 "move temporary workspace to immutable location" 原子移动会 100% 失败。
 已做以下规避，**不要改回去**：
 
-- `android/gradle.properties`：`systemProp.org.gradle.projectcachedir=D:/code/.projcache_lxmusic-android`
+- `projectcachedir` 已移到机器级 `D:code.gradle_user_home_lxmusicgradle.properties`（勿提交进仓库——CI 是 Linux 会崩）
 - `GRADLE_USER_HOME` → `D:\code\.gradle_user_home_lxmusic`（勿放项目内）
 - `metro.config.js` `blockList`：排除 `android/.gradle`、`android/**/build` 等，防止 Metro 爬文件锁构建目录
 
