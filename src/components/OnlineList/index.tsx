@@ -3,6 +3,7 @@ import { View } from 'react-native'
 // import LoadingMask, { LoadingMaskType } from '@/components/common/LoadingMask'
 import List, { type ListProps, type ListType, type Status, type RowInfoType } from './List'
 import ListMenu, { type ListMenuType, type Position, type SelectInfo } from './ListMenu'
+import QualityMenu, { type QualityMenuType } from './QualityMenu'
 import ListMusicMultiAdd, { type MusicMultiAddModalType as ListAddMultiType } from '@/components/MusicMultiAddModal'
 import ListMusicAdd, { type MusicAddModalType as ListMusicAddType } from '@/components/MusicAddModal'
 import MultipleModeBar, { type MultipleModeBarType, type SelectMode } from './MultipleModeBar'
@@ -37,6 +38,8 @@ export default forwardRef<OnlineListType, OnlineListProps>(({
   const listMusicAddRef = useRef<ListMusicAddType>(null)
   const listMusicMultiAddRef = useRef<ListAddMultiType>(null)
   const listMenuRef = useRef<ListMenuType>(null)
+  const qualityMenuRef = useRef<QualityMenuType>(null)
+  const menuPositionRef = useRef<Position | null>(null)
   // const loadingMaskRef = useRef<LoadingMaskType>(null)
 
   useImperativeHandle(ref, () => ({
@@ -71,6 +74,7 @@ export default forwardRef<OnlineListType, OnlineListProps>(({
   }
 
   const showMenu = (musicInfo: LX.Music.MusicInfoOnline, index: number, position: Position) => {
+    menuPositionRef.current = position
     listMenuRef.current?.show({
       musicInfo,
       index,
@@ -112,13 +116,20 @@ export default forwardRef<OnlineListType, OnlineListProps>(({
       </View>
       <ListMusicAdd ref={listMusicAddRef} onAdded={() => { hancelExitSelect() }} />
       <ListMusicMultiAdd ref={listMusicMultiAddRef} onAdded={() => { hancelExitSelect() }} />
+      <QualityMenu
+        ref={qualityMenuRef}
+        onSelect={(info, quality) => { void handleDownload(info.musicInfo, info.selectedList, quality) }}
+      />
       <ListMenu
         ref={listMenuRef}
         onPlay={info => { void handlePlay(listRef.current?.getList() ?? [], info.index) }}
         onPlayLater={info => { hancelExitSelect(); handlePlayLater(info.musicInfo, info.selectedList, hancelExitSelect) }}
         onCopyName={info => { handleShare(info.musicInfo) }}
         onAdd={handleAddMusic}
-        onDownload={info => { handleDownload(info.musicInfo, info.selectedList) }}
+        onDownload={info => {
+          if (menuPositionRef.current) qualityMenuRef.current?.show(info, menuPositionRef.current)
+          else void handleDownload(info.musicInfo, info.selectedList)
+        }}
         onMusicSourceDetail={info => { void handleShowMusicSourceDetail(info.musicInfo) }}
         onDislikeMusic={info => { void handleDislikeMusic(info.musicInfo) }}
       />

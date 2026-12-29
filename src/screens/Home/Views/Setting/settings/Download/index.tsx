@@ -2,6 +2,7 @@ import { memo } from 'react'
 
 import Section from '../../components/Section'
 import MaxDownloadNum from './MaxDownloadNum'
+import Quality from './Quality'
 import AutoSwitchSource from './AutoSwitchSource'
 import FileName from './FileName'
 import EmbedContent from './EmbedContent'
@@ -13,6 +14,7 @@ export default memo(() => {
   return (
     <Section title={t('setting_download')}>
       <MaxDownloadNum />
+      <Quality />
       <AutoSwitchSource />
       <FileName />
       <EmbedContent />

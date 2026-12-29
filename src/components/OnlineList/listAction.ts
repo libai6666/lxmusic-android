@@ -52,7 +52,13 @@ export const handleDislikeMusic = async(musicInfo: LX.Music.MusicInfoOnline) => 
   }
 }
 
-export const handleDownload = async(musicInfo: LX.Music.MusicInfoOnline, selectedList?: LX.Music.MusicInfoOnline[]) => {
+export const handleDownload = async(musicInfo: LX.Music.MusicInfoOnline, selectedList?: LX.Music.MusicInfoOnline[], quality?: LX.Quality | null) => {
+  // 指定音质仅在该歌曲支持时生效，否则回退到默认音质设置
+  const resolveQuality = (music: LX.Music.MusicInfoOnline): LX.Quality | undefined => {
+    if (!quality) return undefined
+    return music.meta.qualitys?.some(q => q.type == quality) ? quality : undefined
+  }
+
   // 先检查存储权限再入队，避免无权限时任务立即失败。
   // 不做会话级缓存：用户在系统设置撤销权限后，下次入队能立即感知；
   // 已授权时系统级检查本身很快（无弹窗），批量添加的开销可以忽略。
@@ -73,11 +79,11 @@ export const handleDownload = async(musicInfo: LX.Music.MusicInfoOnline, selecte
   if (selectedList && selectedList.length > 0) {
     let addedCount = 0
     for (const music of selectedList) {
-      if (addToDownloadQueue(music)) addedCount++
+      if (addToDownloadQueue(music, resolveQuality(music))) addedCount++
     }
     toast(addedCount > 0 ? global.i18n.t('download_add_success') : global.i18n.t('download_add_duplicate'))
   } else {
-    const added = addToDownloadQueue(musicInfo)
+    const added = addToDownloadQueue(musicInfo, resolveQuality(musicInfo))
     toast(added ? global.i18n.t('download_add_success') : global.i18n.t('download_add_duplicate'))
   }
 }
