@@ -1,10 +1,13 @@
 name: Build
 
+# tag 控制发版：只有推送 v* 标签才触发正式打包，平时 push main 不构建
+# 发版方法：bump package.json 版本后 git tag vX.Y.Z && git push --tags
+# （workflow_dispatch 保留手动触发，用于测试构建）
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    tags:
+      - 'v*' 
 
 permissions:
   contents: write
@@ -16,6 +19,17 @@ jobs:
     steps:
       - name: Check out git repository
         uses: actions/checkout@v4
+
+      - name: Verify tag matches package.json version
+        if: github.ref_type == 'tag'
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PKG_VERSION=$(node -p -e 'require("./package.json").version')
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+            echo "::error::tag v${TAG_VERSION} 与 package.json 版本 ${PKG_VERSION} 不一致，拒绝构建。请先 bump package.json 再打 tag"
+            exit 1
+          fi
+          echo "tag 与 package.json 版本一致: ${PKG_VERSION}"
 
       - name: Setup Env
         uses: ./.github/actions/setup
